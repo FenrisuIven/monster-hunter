@@ -7,13 +7,13 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = reject;
+    img.onerror = () => reject(new Error(`Could not load asset: ${src}`));
     img.src = src;
   });
 }
 
 const worldImg = await loadImage("/assets/world_sprite.png");
-const playerImg = await loadImage("assets/player_sprite.png");
+const playerImg = await loadImage("/assets/player_sprite.png");
 
 function getPlayerSprite({
   player,
