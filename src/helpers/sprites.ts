@@ -23,7 +23,7 @@ function getPlayerSprite({
   const t = player.moving ? player.t : 0;
   const px = (player.x + (player.tx - player.x) * t) * tileSize;
   const py = (player.y + (player.ty - player.y) * t) * tileSize;
-  const col = player.moving ? (player.stepToggle ? 1 : 2) : 0;
+  const col = player.moving && player.t < 0.5 ? (player.stepToggle ? 1 : 2) : 0;
 
   return {
     image: playerImg,
