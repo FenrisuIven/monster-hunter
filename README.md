@@ -52,7 +52,7 @@ src/
 - [x] Movement, collision and animation
 - [x] Layered tile maps
 - [x] Camera and larger maps
-- [ ] Maps made in [Tiled](https://www.mapeditor.org/), with terrain edges
+- [x] Maps made in [Tiled](https://www.mapeditor.org/), with terrain edges
 - [ ] Characters and dialogue
 - [ ] Creatures, battles and catching
 - [ ] Saving and loading
