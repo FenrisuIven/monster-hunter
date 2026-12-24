@@ -1,10 +1,10 @@
 import { updatePlayer } from "@/helpers/player";
-import { COLS, ROWS } from "@/helpers/map";
 import { draw, TILE } from "@/helpers/render";
+import { VIEW_COLS, VIEW_ROWS } from "./helpers/camera";
 
 const canvas = document.getElementById("game") as HTMLCanvasElement;
-canvas.width = COLS * TILE;
-canvas.height = ROWS * TILE;
+canvas.width = VIEW_COLS * TILE;
+canvas.height = VIEW_ROWS * TILE;
 const ctx = canvas.getContext("2d")!;
 ctx.imageSmoothingEnabled = false; // keeps pixel art crisp later
 

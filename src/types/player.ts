@@ -1,17 +1,17 @@
-export enum facingDirection {
+export enum FacingDirection {
   DOWN,
   UP,
   LEFT,
   RIGHT,
 }
 
-export type playerType = {
+export type PlayerType = {
   x: number;
   y: number;
   tx: number;
   ty: number;
   t: number;
   moving: boolean;
-  facing: facingDirection;
+  facing: FacingDirection;
   stepToggle: boolean;
 };

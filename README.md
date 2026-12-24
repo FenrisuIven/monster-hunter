@@ -24,17 +24,17 @@ npm run dev
 
 Then open the address shown in the terminal.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Check types and build for production |
-| `npm run preview` | Preview the production build |
+| Command           | What it does                         |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the development server         |
+| `npm run build`   | Check types and build for production |
+| `npm run preview` | Preview the production build         |
 
 ## Controls
 
-| Key | Action |
-| --- | --- |
-| `W` `A` `S` `D` or arrow keys | Move |
+| Key                           | Action |
+| ----------------------------- | ------ |
+| `W` `A` `S` `D` or arrow keys | Move   |
 
 ## Project structure
 
@@ -51,7 +51,7 @@ src/
 
 - [x] Movement, collision and animation
 - [x] Layered tile maps
-- [ ] Camera and larger maps
+- [x] Camera and larger maps
 - [ ] Maps made in [Tiled](https://www.mapeditor.org/), with terrain edges
 - [ ] Characters and dialogue
 - [ ] Creatures, battles and catching

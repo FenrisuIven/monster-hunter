@@ -1,6 +1,7 @@
 import type { getSpritePayload, getSpriteResponse } from "@/types/sprites";
+import { getPlayerPosition } from "@/helpers/player";
 
-const SPRITE = 32; // size of one frame in the PNG
+const SPRITE = 32;
 const TILESET_COLS = 10;
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -20,9 +21,7 @@ function getPlayerSprite({
   tileSize,
   spriteSize = SPRITE,
 }: getSpritePayload): getSpriteResponse {
-  const t = player.moving ? player.t : 0;
-  const px = (player.x + (player.tx - player.x) * t) * tileSize;
-  const py = (player.y + (player.ty - player.y) * t) * tileSize;
+  const playerPos = getPlayerPosition(player, tileSize);
   const col = player.moving && player.t < 0.5 ? (player.stepToggle ? 1 : 2) : 0;
 
   return {
@@ -31,8 +30,8 @@ function getPlayerSprite({
     sy: player.facing * spriteSize,
     sw: spriteSize,
     sh: spriteSize,
-    dx: px,
-    dy: py,
+    dx: playerPos.px,
+    dy: playerPos.py,
     dw: tileSize,
     dh: tileSize,
   };

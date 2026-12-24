@@ -1,7 +1,7 @@
-import type { playerType } from "./player";
+import type { PlayerType } from "./player";
 
 export type getSpritePayload = {
-  player: playerType;
+  player: PlayerType;
   tileSize: number;
   spriteSize?: number;
 };

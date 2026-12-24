@@ -2,8 +2,8 @@ import { Tiles } from "@/data/tiles";
 import type { GameMap, MapCell, MapLayer } from "@/types/map";
 import { TileId } from "@/types/tiles";
 
-const COLS = 15;
-const ROWS = 11;
+const COLS = 30;
+const ROWS = 22;
 
 function generateGrid({
   rows,

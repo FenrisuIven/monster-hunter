@@ -3,20 +3,38 @@ import { player } from "@/helpers/player";
 import { COLS, ROWS, map } from "@/helpers/map";
 import type { getSpriteResponse } from "@/types/sprites";
 import type { MapLayer } from "@/types/map";
+import type { Camera } from "@/types/camera";
+import { getCamera } from "./camera";
 
 const TILE = 32;
 
-function drawSprite(ctx: CanvasRenderingContext2D, s: getSpriteResponse) {
-  ctx.drawImage(s.image, s.sx, s.sy, s.sw, s.sh, s.dx, s.dy, s.dw, s.dh);
+function drawSprite(
+  ctx: CanvasRenderingContext2D,
+  s: getSpriteResponse,
+  camera: Camera,
+) {
+  ctx.drawImage(
+    s.image,
+    s.sx,
+    s.sy,
+    s.sw,
+    s.sh,
+    Math.round(s.dx) - camera.x,
+    Math.round(s.dy) - camera.y,
+    s.dw,
+    s.dh,
+  );
 }
 
 function drawLayer({
   ctx,
+  cam,
   rows,
   cols,
   tiles,
 }: {
   ctx: CanvasRenderingContext2D;
+  cam: Camera;
   rows: number;
   cols: number;
   tiles: MapLayer;
@@ -31,15 +49,17 @@ function drawLayer({
         y,
         tileSize: TILE,
       });
-      drawSprite(ctx, worldTileSprite);
+      drawSprite(ctx, worldTileSprite, cam);
     }
   }
 }
 
 function draw(ctx: CanvasRenderingContext2D) {
+  const cam = getCamera(player, TILE);
   map.forEach((layer) => {
     drawLayer({
       ctx,
+      cam,
       rows: ROWS,
       cols: COLS,
       tiles: layer,
@@ -47,7 +67,7 @@ function draw(ctx: CanvasRenderingContext2D) {
   });
 
   const playerSprite = getPlayerSprite({ player, tileSize: TILE });
-  drawSprite(ctx, playerSprite);
+  drawSprite(ctx, playerSprite, cam);
 }
 
 export { draw, TILE };
