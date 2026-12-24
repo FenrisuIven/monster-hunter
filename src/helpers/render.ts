@@ -2,6 +2,7 @@ import { getPlayerSprite, getTileSprite } from "@/helpers/sprites";
 import { player } from "@/helpers/player";
 import { COLS, ROWS, map } from "@/helpers/map";
 import type { getSpriteResponse } from "@/types/sprites";
+import type { MapLayer } from "@/types/map";
 
 const TILE = 32;
 
@@ -9,11 +10,23 @@ function drawSprite(ctx: CanvasRenderingContext2D, s: getSpriteResponse) {
   ctx.drawImage(s.image, s.sx, s.sy, s.sw, s.sh, s.dx, s.dy, s.dw, s.dh);
 }
 
-function draw(ctx: CanvasRenderingContext2D) {
-  for (let y = 0; y < ROWS; y++) {
-    for (let x = 0; x < COLS; x++) {
+function drawLayer({
+  ctx,
+  rows,
+  cols,
+  tiles,
+}: {
+  ctx: CanvasRenderingContext2D;
+  rows: number;
+  cols: number;
+  tiles: MapLayer;
+}) {
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const currCell = tiles[y][x];
+      if (currCell == null) continue;
       const worldTileSprite = getTileSprite({
-        tileId: map[y][x],
+        tileId: currCell,
         x,
         y,
         tileSize: TILE,
@@ -21,6 +34,17 @@ function draw(ctx: CanvasRenderingContext2D) {
       drawSprite(ctx, worldTileSprite);
     }
   }
+}
+
+function draw(ctx: CanvasRenderingContext2D) {
+  map.forEach((layer) => {
+    drawLayer({
+      ctx,
+      rows: ROWS,
+      cols: COLS,
+      tiles: layer,
+    });
+  });
 
   const playerSprite = getPlayerSprite({ player, tileSize: TILE });
   drawSprite(ctx, playerSprite);
