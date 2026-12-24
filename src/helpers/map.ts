@@ -1,9 +1,15 @@
 import { Tiles } from "@/data/tiles";
-import type { GameMap, MapCell, MapLayer } from "@/types/map";
-import { TileId } from "@/types/tiles";
+import type { GameMap, MapCell } from "@/types/map";
 
-const COLS = 30;
-const ROWS = 22;
+import { layers, height, width } from "@/data/maps/test.json";
+
+const COLS = width;
+const ROWS = height;
+
+function convertMapValToCell(n: number): MapCell {
+  if (n == 0) return null;
+  return n - 1;
+}
 
 function generateGrid({
   rows,
@@ -19,26 +25,18 @@ function generateGrid({
   );
 }
 
-const grasslayer: MapLayer = generateGrid({
-  rows: ROWS,
-  cols: COLS,
-  colsGenerator: () => TileId.GRASS,
-});
+function mapLayerToGrid(data: number[]) {
+  return generateGrid({
+    rows: ROWS,
+    cols: COLS,
+    colsGenerator: (x, y) => {
+      const n = data[y * COLS + x];
+      return convertMapValToCell(n);
+    },
+  });
+}
 
-const stoneBorder: MapLayer = generateGrid({
-  rows: ROWS,
-  cols: COLS,
-  colsGenerator: (x, y) => {
-    if (x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1) {
-      return TileId.STONE;
-    }
-    return null;
-  },
-});
-stoneBorder[5][7] = TileId.STONE;
-stoneBorder[5][8] = TileId.STONE;
-
-const map: GameMap = [grasslayer, stoneBorder];
+const map: GameMap = layers.map((layer) => mapLayerToGrid(layer.data));
 
 function walkable(x: number, y: number) {
   const walkables: (boolean | null)[] = map.map((layer) => {
