@@ -1,6 +1,6 @@
 import type { PlayerType } from "@/types/player";
 import { getPlayerPosition } from "@/helpers/player";
-import { COLS, ROWS } from "@/helpers/map";
+import { map } from "@/helpers/map";
 import type { Camera } from "@/types/camera";
 
 const VIEW_COLS = 15;
@@ -12,8 +12,8 @@ function getCamera(player: PlayerType, tileSize: number): Camera {
   const x = playerPos.px - Math.floor(VIEW_COLS / 2) * tileSize;
   const y = playerPos.py - Math.floor(VIEW_ROWS / 2) * tileSize;
 
-  const mX = (COLS - VIEW_COLS) * tileSize;
-  const mY = (ROWS - VIEW_ROWS) * tileSize;
+  const mX = (map.cols - VIEW_COLS) * tileSize;
+  const mY = (map.rows - VIEW_ROWS) * tileSize;
 
   return {
     x: Math.round(Math.max(0, Math.min(x, mX))),

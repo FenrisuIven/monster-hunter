@@ -1,6 +1,6 @@
 import { getPlayerSprite, getTileSprite } from "@/helpers/sprites";
 import { player } from "@/helpers/player";
-import { COLS, ROWS, map } from "@/helpers/map";
+import { map } from "@/helpers/map";
 import type { getSpriteResponse } from "@/types/sprites";
 import type { MapLayer } from "@/types/map";
 import type { Camera } from "@/types/camera";
@@ -56,12 +56,12 @@ function drawLayer({
 
 function draw(ctx: CanvasRenderingContext2D) {
   const cam = getCamera(player, TILE);
-  map.forEach((layer) => {
+  map.layers.forEach((layer) => {
     drawLayer({
       ctx,
       cam,
-      rows: ROWS,
-      cols: COLS,
+      rows: map.rows,
+      cols: map.cols,
       tiles: layer,
     });
   });

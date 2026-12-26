@@ -1,10 +1,6 @@
 import { Tiles } from "@/data/tiles";
-import type { GameMap, MapCell } from "@/types/map";
-
-import { layers, height, width } from "@/data/maps/test.json";
-
-const COLS = width;
-const ROWS = height;
+import type { MapCell, MapFile, LoadedMap } from "@/types/map";
+import { getMapFile } from "./mapFile";
 
 function convertMapValToCell(n: number): MapCell {
   if (n == 0) return null;
@@ -25,21 +21,33 @@ function generateGrid({
   );
 }
 
-function mapLayerToGrid(data: number[]) {
+function mapLayerToGrid(data: number[], cols: number, rows: number) {
   return generateGrid({
-    rows: ROWS,
-    cols: COLS,
+    rows,
+    cols,
     colsGenerator: (x, y) => {
-      const n = data[y * COLS + x];
+      const n = data[y * cols + x];
       return convertMapValToCell(n);
     },
   });
 }
 
-const map: GameMap = layers.map((layer) => mapLayerToGrid(layer.data));
+function loadMap(mapFile: MapFile): LoadedMap {
+  const layers = mapFile.layers.map((layer) =>
+    mapLayerToGrid(layer.data, mapFile.width, mapFile.height),
+  );
+  return {
+    cols: mapFile.width,
+    rows: mapFile.height,
+    layers,
+  };
+}
+
+const mapFile: MapFile = await getMapFile("test");
+const map: LoadedMap = loadMap(mapFile);
 
 function walkable(x: number, y: number) {
-  const walkables: (boolean | null)[] = map.map((layer) => {
+  const walkables: (boolean | null)[] = map.layers.map((layer) => {
     const currentCell = layer[y]?.[x];
     if (currentCell == null) return null;
     return Tiles[currentCell]?.walkable ?? false;
@@ -51,4 +59,4 @@ function walkable(x: number, y: number) {
   return containsOneWalkable && hasNoSolids;
 }
 
-export { COLS, ROWS, walkable, map };
+export { map, walkable, loadMap };
