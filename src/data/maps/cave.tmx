@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="15" height="15" tilewidth="32" tileheight="32" infinite="0" nextlayerid="3" nextobjectid="1">
+ <editorsettings>
+  <export target="../../../public/maps/cave.json" format="json"/>
+ </editorsettings>
+ <tileset firstgid="1" name="testworld_tileset" tilewidth="32" tileheight="32" tilecount="100" columns="10">
+  <image source="../../../public/assets/world_sprite.png" width="320" height="320"/>
+  <wangsets>
+   <wangset name="mountain" type="corner" tile="21">
+    <wangcolor name="" color="#ff0000" tile="-1" probability="1"/>
+    <wangtile tileid="10" wangid="0,0,0,1,0,0,0,0"/>
+    <wangtile tileid="11" wangid="0,0,0,1,0,1,0,0"/>
+    <wangtile tileid="12" wangid="0,0,0,0,0,1,0,0"/>
+    <wangtile tileid="13" wangid="0,1,0,0,0,1,0,1"/>
+    <wangtile tileid="14" wangid="0,1,0,1,0,0,0,1"/>
+    <wangtile tileid="20" wangid="0,1,0,1,0,0,0,0"/>
+    <wangtile tileid="21" wangid="0,1,0,1,0,1,0,1"/>
+    <wangtile tileid="22" wangid="0,0,0,0,0,1,0,1"/>
+    <wangtile tileid="23" wangid="0,0,0,1,0,1,0,1"/>
+    <wangtile tileid="24" wangid="0,1,0,1,0,1,0,0"/>
+    <wangtile tileid="30" wangid="0,1,0,0,0,0,0,0"/>
+    <wangtile tileid="31" wangid="0,1,0,0,0,0,0,1"/>
+    <wangtile tileid="32" wangid="0,0,0,0,0,0,0,1"/>
+    <wangtile tileid="33" wangid="0,0,0,1,0,0,0,1"/>
+    <wangtile tileid="34" wangid="0,1,0,0,0,1,0,0"/>
+   </wangset>
+  </wangsets>
+ </tileset>
+ <layer id="1" name="ground" width="15" height="15">
+  <data encoding="csv">
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+</data>
+ </layer>
+ <layer id="2" name="objects" width="15" height="15">
+  <data encoding="csv">
+14,32,32,32,15,22,22,22,22,22,22,14,32,15,22,
+23,0,0,0,31,32,32,32,32,32,32,33,0,21,22,
+23,0,0,0,0,0,0,0,0,0,0,0,0,21,22,
+23,0,0,0,0,0,0,0,0,0,0,0,11,25,22,
+23,0,0,0,4,0,0,0,0,0,0,0,21,22,22,
+24,12,12,13,0,0,0,0,0,0,0,0,21,22,22,
+22,22,22,24,13,0,0,0,0,0,0,0,21,22,22,
+22,22,22,22,23,0,0,0,0,0,0,0,21,22,22,
+22,22,22,22,23,0,0,0,0,0,0,0,31,15,22,
+22,22,22,22,23,0,0,0,0,0,0,0,0,31,15,
+22,22,22,14,33,0,0,0,0,0,11,13,0,0,21,
+14,32,32,33,0,0,0,0,0,11,25,24,13,0,21,
+23,0,0,0,0,0,0,0,0,21,22,14,33,0,21,
+23,0,0,0,0,0,0,0,11,25,14,33,0,0,21,
+24,12,12,12,12,12,12,12,25,22,24,12,12,12,25
+</data>
+ </layer>
+</map>

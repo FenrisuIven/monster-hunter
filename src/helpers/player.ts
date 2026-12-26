@@ -56,4 +56,13 @@ function getPlayerPosition(
   return { px, py };
 }
 
-export { player, updatePlayer, getPlayerPosition };
+function placePlayer(x: number, y: number) {
+  player.x = x;
+  player.tx = x;
+  player.y = y;
+  player.ty = y;
+  player.t = 0;
+  player.moving = false;
+}
+
+export { player, updatePlayer, getPlayerPosition, placePlayer };
