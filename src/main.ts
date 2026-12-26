@@ -1,7 +1,7 @@
 import { updatePlayer } from "@/helpers/player";
 import { draw, TILE } from "@/helpers/render";
 import { VIEW_COLS, VIEW_ROWS } from "./helpers/camera";
-import { travelTo } from "./helpers/travel";
+import { getCurrentMap } from "./helpers/map";
 
 const canvas = document.getElementById("game") as HTMLCanvasElement;
 canvas.width = VIEW_COLS * TILE;
@@ -19,14 +19,4 @@ function frame(now: number) {
 }
 requestAnimationFrame(frame);
 
-window.addEventListener("keydown", (e) => {
-  const key = e.code;
-  switch (key) {
-    case "Numpad1":
-      travelTo("test", 2, 2);
-      break;
-    case "Numpad2":
-      travelTo("cave", 3, 3);
-      break;
-  }
-});
+console.log(getCurrentMap());

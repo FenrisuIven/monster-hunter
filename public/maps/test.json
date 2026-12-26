@@ -67,9 +67,55 @@
          "width":30,
          "x":0,
          "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":3,
+         "name":"doors",
+         "objects":[
+                {
+                 "height":32,
+                 "id":7,
+                 "name":"to-cave",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"arrival",
+                         "type":"string",
+                         "value":"entrance"
+                        }, 
+                        {
+                         "name":"map",
+                         "type":"string",
+                         "value":"cave"
+                        }],
+                 "rotation":0,
+                 "type":"door",
+                 "visible":true,
+                 "width":32,
+                 "x":224,
+                 "y":224
+                }, 
+                {
+                 "height":32,
+                 "id":8,
+                 "name":"from-cave",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"arrival",
+                 "visible":true,
+                 "width":32,
+                 "x":256,
+                 "y":224
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":3,
- "nextobjectid":1,
+ "nextlayerid":4,
+ "nextobjectid":10,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
