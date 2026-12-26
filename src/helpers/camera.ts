@@ -1,12 +1,13 @@
 import type { PlayerType } from "@/types/player";
 import { getPlayerPosition } from "@/helpers/player";
-import { map } from "@/helpers/map";
+import { getCurrentMap } from "@/helpers/map";
 import type { Camera } from "@/types/camera";
 
 const VIEW_COLS = 15;
 const VIEW_ROWS = 11;
 
 function getCamera(player: PlayerType, tileSize: number): Camera {
+  const map = getCurrentMap();
   const playerPos = getPlayerPosition(player, tileSize);
 
   const x = playerPos.px - Math.floor(VIEW_COLS / 2) * tileSize;

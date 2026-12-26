@@ -43,11 +43,19 @@ function loadMap(mapFile: MapFile): LoadedMap {
   };
 }
 
-const mapFile: MapFile = await getMapFile("test");
-const map: LoadedMap = loadMap(mapFile);
+let currentMap: LoadedMap = loadMap(await getMapFile("test"));
+
+function getCurrentMap(): LoadedMap {
+  return currentMap;
+}
+
+async function enterMap(name: string) {
+  const file = await getMapFile(name);
+  currentMap = loadMap(file);
+}
 
 function walkable(x: number, y: number) {
-  const walkables: (boolean | null)[] = map.layers.map((layer) => {
+  const walkables: (boolean | null)[] = currentMap.layers.map((layer) => {
     const currentCell = layer[y]?.[x];
     if (currentCell == null) return null;
     return Tiles[currentCell]?.walkable ?? false;
@@ -59,4 +67,4 @@ function walkable(x: number, y: number) {
   return containsOneWalkable && hasNoSolids;
 }
 
-export { map, walkable, loadMap };
+export { walkable, loadMap, getCurrentMap, enterMap };
